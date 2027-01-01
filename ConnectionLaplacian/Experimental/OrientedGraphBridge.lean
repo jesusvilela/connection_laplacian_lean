@@ -6,8 +6,8 @@ A typed bridge from the actual ConnGraph to the arbitrary-fiber incidence
 constructor, with both directions of every adjacency.
 
 The global Gram *assembly* is proved. The final half-normalized identity
-with ConnGraph.laplacian is a named proposition/target, NOT an axiom or a
-claimed theorem. This avoids replacing the paper's graph with a surrogate.
+with ConnGraph.laplacian is stated here as a named proposition and proved in
+SheafBoundary.lean (`halfOrientedGram_eq_laplacian`). This avoids replacing the paper's graph with a surrogate.
 -/
 
 namespace ConnectionLaplacian
