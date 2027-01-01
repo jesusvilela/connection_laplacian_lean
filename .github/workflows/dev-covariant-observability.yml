@@ -7,10 +7,12 @@ on:
       - 'research/covariant_observability/**'
       - 'ConnectionLaplacian/Experimental/**'
       - '.github/workflows/dev-covariant-observability.yml'
+  pull_request:
+    branches: [dev]
   workflow_dispatch:
 
 concurrency:
-  group: covariant-observability-dev
+  group: covariant-observability-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -82,6 +84,21 @@ jobs:
         run: |
           set -euo pipefail
           OPENBLAS_NUM_THREADS=1 python research/covariant_observability/test_arbitrary_rank_incidence.py | tee /tmp/arbitrary-rank-incidence.json
+      - name: Check sheaf boundary reduction, frames, towers and octonion control
+        shell: bash
+        run: |
+          set -euo pipefail
+          OPENBLAS_NUM_THREADS=1 python research/covariant_observability/test_sheaf_holography.py | tee /tmp/sheaf-holography.json
+      - name: Check octonionic balance and the spectrum of section dimensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          OPENBLAS_NUM_THREADS=1 python research/covariant_observability/test_octonion_balance.py | tee /tmp/octonion-balance.json
+      - name: Check the monodromy count for stabilizer labels and the excluded dimension 7
+        shell: bash
+        run: |
+          set -euo pipefail
+          OPENBLAS_NUM_THREADS=1 python research/covariant_observability/test_stabilizer_balance.py | tee /tmp/stabilizer-balance.json
       - name: Archive finite-size evidence (not a Lean proof)
         uses: actions/upload-artifact@v4
         with:
@@ -98,6 +115,9 @@ jobs:
             /tmp/metric-graph-limit.json
             /tmp/split22.json
             /tmp/arbitrary-rank-incidence.json
+            /tmp/sheaf-holography.json
+            /tmp/octonion-balance.json
+            /tmp/stabilizer-balance.json
 
   experimental-lean:
     runs-on: ubuntu-latest
@@ -121,6 +141,13 @@ jobs:
           lake build ConnectionLaplacian.Experimental.ArbitraryFiberIncidence
           lake build ConnectionLaplacian.Experimental.IndefiniteFiber
           lake build ConnectionLaplacian.Experimental.OrientedGraphBridge
+          lake build ConnectionLaplacian.Experimental.SchurTower
+          lake build ConnectionLaplacian.Experimental.HypercomplexBalance
+          lake build ConnectionLaplacian.Experimental.SheafBoundary
+          lake build ConnectionLaplacian.Experimental.OctonionBalance
+          lake build ConnectionLaplacian.Experimental.StabilizerBalance
+          lake build ConnectionLaplacian.Experimental.OctonionSpectrum
+          lake build ConnectionLaplacian.Experimental.OctonionStabilizer
       - name: Report exact axiom dependency of new declarations
         shell: bash
         run: |
@@ -132,6 +159,13 @@ jobs:
           import ConnectionLaplacian.Experimental.ArbitraryFiberIncidence
           import ConnectionLaplacian.Experimental.IndefiniteFiber
           import ConnectionLaplacian.Experimental.OrientedGraphBridge
+          import ConnectionLaplacian.Experimental.SchurTower
+          import ConnectionLaplacian.Experimental.HypercomplexBalance
+          import ConnectionLaplacian.Experimental.SheafBoundary
+          import ConnectionLaplacian.Experimental.OctonionBalance
+          import ConnectionLaplacian.Experimental.StabilizerBalance
+          import ConnectionLaplacian.Experimental.OctonionSpectrum
+          import ConnectionLaplacian.Experimental.OctonionStabilizer
           #print axioms ConnectionLaplacian.ConnGraph.edgeMatrix_involution
           #print axioms ConnectionLaplacian.ConnGraph.edgeMatrix_transpose_eq
           #print axioms ConnectionLaplacian.ConnGraph.edgeMatrix_orthogonal
@@ -153,6 +187,55 @@ jobs:
           #print axioms ConnectionLaplacian.IndefiniteFiber.split22_positive_direction
           #print axioms ConnectionLaplacian.IndefiniteFiber.split22_negative_direction
           #print axioms ConnectionLaplacian.ConnGraph.orientedIncidence_gram_assembled
+          #print axioms ConnectionLaplacian.SchurTower.mulVec_extend_bulk
+          #print axioms ConnectionLaplacian.SchurTower.eq_extend_of_interior
+          #print axioms ConnectionLaplacian.SchurTower.boundarySchur_mulVec_eq_iff
+          #print axioms ConnectionLaplacian.SchurTower.boundarySchur_energy_eq
+          #print axioms ConnectionLaplacian.SchurTower.boundarySchur_energy_le
+          #print axioms ConnectionLaplacian.SchurTower.boundarySchur_congr_frame
+          #print axioms ConnectionLaplacian.SchurTower.isUnit_second_stage
+          #print axioms ConnectionLaplacian.SchurTower.boundarySchur_tower
+          #print axioms ConnectionLaplacian.HypercomplexBalance.exists_parallel_iff_pureGauge
+          #print axioms ConnectionLaplacian.HypercomplexBalance.parallel_eq_mul_const
+          #print axioms ConnectionLaplacian.HypercomplexBalance.eq_zero_of_loop
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_not_assoc
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octHolonomy_apply
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octTriangle_parallel_iff
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_octTriangle
+          #print axioms ConnectionLaplacian.FiberSheaf.laplacian_posSemidef
+          #print axioms ConnectionLaplacian.FiberSheaf.ker_laplacian_iff
+          #print axioms ConnectionLaplacian.FiberSheaf.section_determined
+          #print axioms ConnectionLaplacian.FiberSheaf.isUnit_interior
+          #print axioms ConnectionLaplacian.FiberSheaf.sheafSchur_kernel_dim
+          #print axioms ConnectionLaplacian.FiberSheaf.section_eq_extend
+          #print axioms ConnectionLaplacian.FiberSheaf.isSection_extend_iff
+          #print axioms ConnectionLaplacian.FiberSheaf.laplacian_reframe
+          #print axioms ConnectionLaplacian.FiberSheaf.sheafSchur_reframe
+          #print axioms ConnectionLaplacian.ConnGraph.halfOrientedGram_eq_laplacian
+          #print axioms ConnectionLaplacian.ConnGraph.half_toSheaf_laplacian
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octConj_mul_cancel
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_conj_cancel
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_inv_cancel
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_mul_inv
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_eq_zero
+          #print axioms ConnectionLaplacian.HypercomplexBalance.IsOctParallel.zero_iff
+          #print axioms ConnectionLaplacian.HypercomplexBalance.oct_exists_parallel_iff_pureGauge
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octParallel_mul_const_iff
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_octSections_le
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_octK4
+          #print axioms ConnectionLaplacian.StabilizerBalance.exists_monodromy
+          #print axioms ConnectionLaplacian.StabilizerBalance.finrank_fixed_mul_card
+          #print axioms ConnectionLaplacian.StabilizerBalance.finrank_sections_dvd
+          #print axioms ConnectionLaplacian.StabilizerBalance.weyl_scalar_or_traceless
+          #print axioms ConnectionLaplacian.StabilizerBalance.finrank_sections_weyl
+          #print axioms ConnectionLaplacian.HypercomplexBalance.eq_one_of_fixes_hyperplane
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_sections_ne_pred
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octNormSq_mul
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octLeft_det_pos
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_octSections_ne_seven
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octCoord_unit
+          #print axioms ConnectionLaplacian.HypercomplexBalance.isWeyl_coordLeft
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_octSections_basis
           LEAN
           lake env lean ExperimentalAxiomAudit.lean 2>&1 | tee experimental-axioms.log
           python3 - <<'PY'
@@ -181,6 +264,55 @@ jobs:
               "ConnectionLaplacian.IndefiniteFiber.split22_positive_direction",
               "ConnectionLaplacian.IndefiniteFiber.split22_negative_direction",
               "ConnectionLaplacian.ConnGraph.orientedIncidence_gram_assembled",
+              "ConnectionLaplacian.SchurTower.mulVec_extend_bulk",
+              "ConnectionLaplacian.SchurTower.eq_extend_of_interior",
+              "ConnectionLaplacian.SchurTower.boundarySchur_mulVec_eq_iff",
+              "ConnectionLaplacian.SchurTower.boundarySchur_energy_eq",
+              "ConnectionLaplacian.SchurTower.boundarySchur_energy_le",
+              "ConnectionLaplacian.SchurTower.boundarySchur_congr_frame",
+              "ConnectionLaplacian.SchurTower.isUnit_second_stage",
+              "ConnectionLaplacian.SchurTower.boundarySchur_tower",
+              "ConnectionLaplacian.HypercomplexBalance.exists_parallel_iff_pureGauge",
+              "ConnectionLaplacian.HypercomplexBalance.parallel_eq_mul_const",
+              "ConnectionLaplacian.HypercomplexBalance.eq_zero_of_loop",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_not_assoc",
+              "ConnectionLaplacian.HypercomplexBalance.octHolonomy_apply",
+              "ConnectionLaplacian.HypercomplexBalance.octTriangle_parallel_iff",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_octTriangle",
+              "ConnectionLaplacian.FiberSheaf.laplacian_posSemidef",
+              "ConnectionLaplacian.FiberSheaf.ker_laplacian_iff",
+              "ConnectionLaplacian.FiberSheaf.section_determined",
+              "ConnectionLaplacian.FiberSheaf.isUnit_interior",
+              "ConnectionLaplacian.FiberSheaf.sheafSchur_kernel_dim",
+              "ConnectionLaplacian.FiberSheaf.section_eq_extend",
+              "ConnectionLaplacian.FiberSheaf.isSection_extend_iff",
+              "ConnectionLaplacian.FiberSheaf.laplacian_reframe",
+              "ConnectionLaplacian.FiberSheaf.sheafSchur_reframe",
+              "ConnectionLaplacian.ConnGraph.halfOrientedGram_eq_laplacian",
+              "ConnectionLaplacian.ConnGraph.half_toSheaf_laplacian",
+              "ConnectionLaplacian.HypercomplexBalance.octConj_mul_cancel",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_conj_cancel",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_inv_cancel",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_mul_inv",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_eq_zero",
+              "ConnectionLaplacian.HypercomplexBalance.IsOctParallel.zero_iff",
+              "ConnectionLaplacian.HypercomplexBalance.oct_exists_parallel_iff_pureGauge",
+              "ConnectionLaplacian.HypercomplexBalance.octParallel_mul_const_iff",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_octSections_le",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_octK4",
+              "ConnectionLaplacian.StabilizerBalance.exists_monodromy",
+              "ConnectionLaplacian.StabilizerBalance.finrank_fixed_mul_card",
+              "ConnectionLaplacian.StabilizerBalance.finrank_sections_dvd",
+              "ConnectionLaplacian.StabilizerBalance.weyl_scalar_or_traceless",
+              "ConnectionLaplacian.StabilizerBalance.finrank_sections_weyl",
+              "ConnectionLaplacian.HypercomplexBalance.eq_one_of_fixes_hyperplane",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_sections_ne_pred",
+              "ConnectionLaplacian.HypercomplexBalance.octNormSq_mul",
+              "ConnectionLaplacian.HypercomplexBalance.octLeft_det_pos",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_octSections_ne_seven",
+              "ConnectionLaplacian.HypercomplexBalance.octCoord_unit",
+              "ConnectionLaplacian.HypercomplexBalance.isWeyl_coordLeft",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_octSections_basis",
           ]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in names:
@@ -193,5 +325,5 @@ jobs:
                   used = {item.strip() for item in match.group(1).split(",") if item.strip()}
                   if not used.issubset(allowed):
                       raise SystemExit("Unexpected axiom in " + name + ": " + str(used - allowed))
-          print("Experimental declarations: 21/21 checked, no nonstandard axioms")
+          print(f"Experimental declarations: {len(names)}/{len(names)} checked, no nonstandard axioms")
           PY

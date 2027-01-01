@@ -44,6 +44,10 @@ preserved in the repository.
 
 ## What is where
 
+**Mathlib contribution in progress.** [The staged Mathlib port field guide](docs/mathlib-port-bridge.md)
+explains the reusable signed-graph definitions, energy/kernel proofs, corrected
+balance invariant, and the separate compilation and upstream-review gates.
+
 | Layer | Contents | Epistemic status |
 |---|---|---|
 | Verified spine | everything imported by `ConnectionLaplacian.lean` | machine-checked Lean proofs, CI-enforced trust boundary |
@@ -108,16 +112,31 @@ At the same time, the experimental Lean files connect the original
 fiber-valued edge Gram blocks to the actual graph Laplacian. The typed
 [directed-adjacency adapter](ConnectionLaplacian/Experimental/OrientedGraphBridge.lean)
 keeps the original graph, both edge directions, and every fiber coordinate.
-The [last verified `dev` CI run](https://github.com/jesusvilela/connection_laplacian_lean/actions/runs/40762662716)
-has now checked **21 experimental Lean declarations**, with only the three
-standard Lean axioms, independently of the submitted paper's import spine.
-The full graph-wide covariant incidence factorization remains a named
-**Lean** formalization target. [Its rank-independent finite-dimensional
-theorem](research/covariant_observability/GENERAL_INCIDENCE.md) is now stated
+The `dev` workflow audits **57 experimental Lean declarations**, with only
+the three standard Lean axioms, independently of the submitted paper's import
+spine. The graph-wide covariant incidence factorization, until now a named
+**Lean** target, is proved for the original Laplacian in both modes
+([SheafBoundary.lean](ConnectionLaplacian/Experimental/SheafBoundary.lean)).
+[Its rank-independent finite-dimensional theorem](research/covariant_observability/GENERAL_INCIDENCE.md) is now stated
 and derived for arbitrary unitary fibers, including disconnected graphs and
-isolates; 45 complex-rank numerical controls pass. That mathematical result
-does not erase the missing proof that the original Lean objects instantiate
-the same operator. We are not going to conceal that gap behind notation.
+isolates; 45 complex-rank numerical controls pass. The complex-rank version
+is not yet formalized.
+
+The newest step keeps only a boundary and eliminates the interior. For a
+sheaf with arbitrary real stalks over any finite graph, the reduced operator
+keeps the dimension of the space of global sections, rebuilds each section
+exactly from its boundary values, ignores the frames chosen in the interior,
+and can be computed in stages. Over any division ring, parallel sections are
+all or nothing. Over the octonions the criterion for *existence* is the same,
+but the number of sections is not: a triangle keeps 4 of 8 dimensions and a
+`K₄` exactly 1, both proved in Lean
+([OCTONION_BALANCE.md](research/covariant_observability/OCTONION_BALANCE.md)).
+Dimension 7 never occurs, and labels that are basis units always give 0 or a
+power of two, by a count that holds for Weyl (Pauli) labels over any finite
+abelian group
+([STABILIZER_BALANCE.md](research/covariant_observability/STABILIZER_BALANCE.md)).
+Statements, hypotheses and what is
+*not* claimed: [SHEAF_HOLOGRAPHY.md](research/covariant_observability/SHEAF_HOLOGRAPHY.md).
 
 Matrix-valued gain-graph incidence and Laplacian theory already exists:
 for example, [Belardo and collaborators (2022)](https://doi.org/10.1016/j.laa.2021.09.009)
@@ -131,6 +150,7 @@ nonabelian spectral graph theory.
 · [heat-trace theorem and proof boundary](research/covariant_observability/HEAT_TRACE_THEOREM.md)
 · [noncommuting and commuting controls](research/covariant_observability/POLYHOLONOMY.md)
 · [general incidence and indefinite boundary](research/covariant_observability/GENERAL_INCIDENCE.md)
+· [sheaf boundary reduction](research/covariant_observability/SHEAF_HOLOGRAPHY.md)
 · [experimental Lean modules](ConnectionLaplacian/Experimental/)
 · [latest tested dev workflow](.github/workflows/dev-covariant-observability.yml).
 
@@ -162,6 +182,7 @@ maintained `sorry`-free and free of user-introduced axioms.
 - `ConnectionLaplacian/L15_BridgeMonotone.lean`
 - `ConnectionLaplacian/L16_SpectrumUnion.lean`
 - `ConnectionLaplacian/L17_TracesAndLipschitz.lean`
+- `ConnectionLaplacian/SchurKernel.lean` *(boundary reduction preserves the kernel dimension)*
 
 Representative end theorems (plain-language gloss in parentheses):
 

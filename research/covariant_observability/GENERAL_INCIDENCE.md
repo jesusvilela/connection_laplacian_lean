@@ -28,6 +28,8 @@ Thus the spectrum is gauge invariant, though the spectrum need not reconstruct h
 
 **Lean boundary.** [ArbitraryFiberIncidence.lean](../../ConnectionLaplacian/Experimental/ArbitraryFiberIncidence.lean) defines edge rows of arbitrary real fiber rank and proves their global Gram *assembly*, not (1) for the actual manuscript ConnGraph.laplacian, and not the complex U(r) case. [GlobalEntries.lean](../../ConnectionLaplacian/Experimental/GlobalEntries.lean) already identifies the true manuscript Laplacian's diagonal, edge and nonedge blocks. The missing Lean step is the finite directed adjacency census, half-edge normalization and reverse-transport law. The full theorem (1) is a conventional algebraic result here, **not yet a formal Lean theorem**.
 
+**Update, 1 January 2027.** For the manuscript's own graph and transports this gap is closed: `ConnGraph.halfOrientedGram_eq_laplacian` in [SheafBoundary.lean](../../ConnectionLaplacian/Experimental/SheafBoundary.lean) proves (1) for `ConnGraph.laplacian`, in both modes, for every finite graph (P-Lean). The complex \(U(r)\) statement is still P-math. See [SHEAF_HOLOGRAPHY.md](SHEAF_HOLOGRAPHY.md).
+
 [Independent numerical oracle](test_arbitrary_rank_incidence.py): complex ranks 2, 3 and 4 on graphs with isolates, cycles and arbitrary transports; direct degree-minus-adjacency and oriented-incidence paths built separately, gauge intertwining and an injected omission of reverse directions.
 
 ## 2. A different algebraic geometry: split signature
@@ -60,4 +62,4 @@ The next object should carry: graph or complex \(X_\lambda\), changing fiber ran
 
 **Kill rule:** when a proposed indefinite/hypercomplex observable is reproduced by a simpler commuting or positive-definite control at equal graph, input information and compute, retire the claimed advantage. Do not rescue a falsified hardness claim by adding a richer ontology.
 
-**Evidence ledger:** P-math — (1), (2) and the finite Q-form block calculation under the stated assumptions; P-Lean — only separately compiled/axiom-audited declarations; M — finite numerical gauges and negative controls; H — the manuscript's global incidence identity in Lean, variable forms, metric/hyperbolic limits and nonassociative transports; R — the idea that scalar-cycle asymptotics or noncommutativity alone resolve the larger geometric question.
+**Evidence ledger:** P-math — (1), (2) and the finite Q-form block calculation under the stated assumptions; P-Lean — only separately compiled/axiom-audited declarations; M — finite numerical gauges and negative controls; H — variable forms, metric/hyperbolic limits and nonassociative transports; R — the idea that scalar-cycle asymptotics or noncommutativity alone resolve the larger geometric question.
