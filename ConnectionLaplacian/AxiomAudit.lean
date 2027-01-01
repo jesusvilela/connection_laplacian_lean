@@ -67,3 +67,11 @@ the workflow fail.
 #print axioms ConnectionLaplacian.RussellGaugeObstruction.spectralPencil_covariant
 #print axioms ConnectionLaplacian.RussellGaugeObstruction.charpoly_inverse_conjugate
 #print axioms ConnectionLaplacian.RussellGaugeObstruction.spectralPencil_charpoly_invariant
+
+/-! Boundary reduction (Schur complement) and kernel dimension. -/
+#print axioms ConnectionLaplacian.finrank_ker_fromBlocks_eq_schur
+#print axioms ConnectionLaplacian.finrank_ker_boundarySchur
+#print axioms ConnectionLaplacian.ConnGraph.isUnit_interior_det
+#print axioms ConnectionLaplacian.ConnGraph.signedSchur_kernel_dim
+#print axioms ConnectionLaplacian.ConnGraph.laplacian_mobius_posSemidef
+#print axioms ConnectionLaplacian.ConnGraph.connectionSchur_kernel_dim

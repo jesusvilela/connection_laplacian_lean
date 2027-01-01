@@ -166,6 +166,7 @@ maintained `sorry`-free and free of user-introduced axioms.
 - `ConnectionLaplacian/L15_BridgeMonotone.lean`
 - `ConnectionLaplacian/L16_SpectrumUnion.lean`
 - `ConnectionLaplacian/L17_TracesAndLipschitz.lean`
+- `ConnectionLaplacian/SchurKernel.lean` *(boundary reduction preserves the kernel dimension)*
 
 Representative end theorems (plain-language gloss in parentheses):
 

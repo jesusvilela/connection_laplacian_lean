@@ -20,3 +20,4 @@ import ConnectionLaplacian.L21_RussellSpectralPencil
 
 import ConnectionLaplacian.CycleMultiset
 import ConnectionLaplacian.CycleGraphTransfer
+import ConnectionLaplacian.SchurKernel
