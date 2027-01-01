@@ -39,7 +39,9 @@ The programme's words are used here only where they name a definite object.
 
 **4. All or nothing (P-Lean).** On a connected graph with nonzero transports in a division ring, a nonzero parallel section exists exactly when the transport is a pure gauge (`exists_parallel_iff_pureGauge`), and then every parallel section is that one times a constant on the right (`parallel_eq_mul_const`). This is "balanced or not", without commutativity.
 
-**5. The octonions break it (P-Lean).** Put the units i, j, k on a triangle. Over ℍ the holonomy is ijk = -1 and only the zero section is parallel. Over the octonions, i(j(kx)) is not (ijk)x: it sends (c, d) to (-c, d). The parallel sections form a real space of dimension 4, inside a fibre of dimension 8 (`finrank_octTriangle`). So the balanced/unbalanced dichotomy uses associativity, and for octonionic transport the invariant has to be the composite operator, not a product of labels.
+**5. The octonions break it (P-Lean).** Put the units i, j, k on a triangle. Over ℍ the holonomy is ijk = -1 and only the zero section is parallel. Over the octonions, i(j(kx)) is not (ijk)x: it sends (c, d) to (-c, d). The parallel sections form a real space of dimension 4, inside a fibre of dimension 8 (`finrank_octTriangle`). So "all or nothing" uses associativity.
+
+**R (1 January 2027).** An earlier version of this paragraph concluded that the balanced/unbalanced distinction itself needs associativity. That was too strong. The criterion "a nonzero section exists exactly when the transport is a pure gauge" holds over the octonions without change; only the size of the section space is different. See [OCTONION_BALANCE.md](OCTONION_BALANCE.md).
 
 ## Evidence
 
@@ -50,6 +52,6 @@ The programme's words are used here only where they name a definite object.
 ## Open (H)
 
 - Complex and quaternionic Hermitian stalks in Lean. The sheaf module is over ℝ; ℂ and ℍ enter only as real stalks.
-- What replaces "balance" for octonionic transport on a general graph. Composites of left multiplications act on ℝ⁸, so the sheaf theorem applies to them, but a label-level criterion is not known here.
+- Octonionic transport on a general graph: answered in part in [OCTONION_BALANCE.md](OCTONION_BALANCE.md), which lists what is left.
 - The pseudo-inverse case, where the boundary misses a component.
 - Any continuum or manifold statement.

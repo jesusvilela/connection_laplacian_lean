@@ -112,7 +112,7 @@ At the same time, the experimental Lean files connect the original
 fiber-valued edge Gram blocks to the actual graph Laplacian. The typed
 [directed-adjacency adapter](ConnectionLaplacian/Experimental/OrientedGraphBridge.lean)
 keeps the original graph, both edge directions, and every fiber coordinate.
-The `dev` workflow audits **47 experimental Lean declarations**, with only
+The `dev` workflow audits **57 experimental Lean declarations**, with only
 the three standard Lean axioms, independently of the submitted paper's import
 spine. The graph-wide covariant incidence factorization, until now a named
 **Lean** target, is proved for the original Laplacian in both modes
@@ -127,8 +127,11 @@ sheaf with arbitrary real stalks over any finite graph, the reduced operator
 keeps the dimension of the space of global sections, rebuilds each section
 exactly from its boundary values, ignores the frames chosen in the interior,
 and can be computed in stages. Over any division ring, parallel sections are
-all or nothing; over the octonions they are not, and a triangle with 4 of 8
-dimensions surviving is proved in Lean. Statements, hypotheses and what is
+all or nothing. Over the octonions the criterion for *existence* is the same,
+but the number of sections is not: a triangle keeps 4 of 8 dimensions and a
+`K₄` exactly 1, both proved in Lean
+([OCTONION_BALANCE.md](research/covariant_observability/OCTONION_BALANCE.md)).
+Statements, hypotheses and what is
 *not* claimed: [SHEAF_HOLOGRAPHY.md](research/covariant_observability/SHEAF_HOLOGRAPHY.md).
 
 Matrix-valued gain-graph incidence and Laplacian theory already exists:

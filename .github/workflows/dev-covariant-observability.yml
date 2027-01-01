@@ -89,6 +89,11 @@ jobs:
         run: |
           set -euo pipefail
           OPENBLAS_NUM_THREADS=1 python research/covariant_observability/test_sheaf_holography.py | tee /tmp/sheaf-holography.json
+      - name: Check octonionic balance and the spectrum of section dimensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          OPENBLAS_NUM_THREADS=1 python research/covariant_observability/test_octonion_balance.py | tee /tmp/octonion-balance.json
       - name: Archive finite-size evidence (not a Lean proof)
         uses: actions/upload-artifact@v4
         with:
@@ -106,6 +111,7 @@ jobs:
             /tmp/split22.json
             /tmp/arbitrary-rank-incidence.json
             /tmp/sheaf-holography.json
+            /tmp/octonion-balance.json
 
   experimental-lean:
     runs-on: ubuntu-latest
@@ -132,6 +138,7 @@ jobs:
           lake build ConnectionLaplacian.Experimental.SchurTower
           lake build ConnectionLaplacian.Experimental.HypercomplexBalance
           lake build ConnectionLaplacian.Experimental.SheafBoundary
+          lake build ConnectionLaplacian.Experimental.OctonionBalance
       - name: Report exact axiom dependency of new declarations
         shell: bash
         run: |
@@ -146,6 +153,7 @@ jobs:
           import ConnectionLaplacian.Experimental.SchurTower
           import ConnectionLaplacian.Experimental.HypercomplexBalance
           import ConnectionLaplacian.Experimental.SheafBoundary
+          import ConnectionLaplacian.Experimental.OctonionBalance
           #print axioms ConnectionLaplacian.ConnGraph.edgeMatrix_involution
           #print axioms ConnectionLaplacian.ConnGraph.edgeMatrix_transpose_eq
           #print axioms ConnectionLaplacian.ConnGraph.edgeMatrix_orthogonal
@@ -193,6 +201,16 @@ jobs:
           #print axioms ConnectionLaplacian.FiberSheaf.sheafSchur_reframe
           #print axioms ConnectionLaplacian.ConnGraph.halfOrientedGram_eq_laplacian
           #print axioms ConnectionLaplacian.ConnGraph.half_toSheaf_laplacian
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octConj_mul_cancel
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_conj_cancel
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_inv_cancel
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_mul_inv
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octMul_eq_zero
+          #print axioms ConnectionLaplacian.HypercomplexBalance.IsOctParallel.zero_iff
+          #print axioms ConnectionLaplacian.HypercomplexBalance.oct_exists_parallel_iff_pureGauge
+          #print axioms ConnectionLaplacian.HypercomplexBalance.octParallel_mul_const_iff
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_octSections_le
+          #print axioms ConnectionLaplacian.HypercomplexBalance.finrank_octK4
           LEAN
           lake env lean ExperimentalAxiomAudit.lean 2>&1 | tee experimental-axioms.log
           python3 - <<'PY'
@@ -247,6 +265,16 @@ jobs:
               "ConnectionLaplacian.FiberSheaf.sheafSchur_reframe",
               "ConnectionLaplacian.ConnGraph.halfOrientedGram_eq_laplacian",
               "ConnectionLaplacian.ConnGraph.half_toSheaf_laplacian",
+              "ConnectionLaplacian.HypercomplexBalance.octConj_mul_cancel",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_conj_cancel",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_inv_cancel",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_mul_inv",
+              "ConnectionLaplacian.HypercomplexBalance.octMul_eq_zero",
+              "ConnectionLaplacian.HypercomplexBalance.IsOctParallel.zero_iff",
+              "ConnectionLaplacian.HypercomplexBalance.oct_exists_parallel_iff_pureGauge",
+              "ConnectionLaplacian.HypercomplexBalance.octParallel_mul_const_iff",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_octSections_le",
+              "ConnectionLaplacian.HypercomplexBalance.finrank_octK4",
           ]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in names:
