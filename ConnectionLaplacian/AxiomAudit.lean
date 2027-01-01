@@ -45,3 +45,11 @@ the workflow fail.
      theorem without the unused non-wrap hypothesis, and the flat trace. -/
 #print axioms ConnectionLaplacian.ConnGraph.numBalancedComponents_monotone_remove_nonbridge
 #print axioms ConnectionLaplacian.ConnGraph.trace_laplacian_flat
+
+/-! Boundary reduction (Schur complement) and kernel dimension. -/
+#print axioms ConnectionLaplacian.finrank_ker_fromBlocks_eq_schur
+#print axioms ConnectionLaplacian.finrank_ker_boundarySchur
+#print axioms ConnectionLaplacian.ConnGraph.isUnit_interior_det
+#print axioms ConnectionLaplacian.ConnGraph.signedSchur_kernel_dim
+#print axioms ConnectionLaplacian.ConnGraph.laplacian_mobius_posSemidef
+#print axioms ConnectionLaplacian.ConnGraph.connectionSchur_kernel_dim

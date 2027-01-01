@@ -16,3 +16,4 @@ import ConnectionLaplacian.L17_TracesAndLipschitz
 
 import ConnectionLaplacian.CycleMultiset
 import ConnectionLaplacian.CycleGraphTransfer
+import ConnectionLaplacian.SchurKernel
