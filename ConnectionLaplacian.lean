@@ -13,6 +13,11 @@ import ConnectionLaplacian.L14_CycleEw
 import ConnectionLaplacian.L15_BridgeMonotone
 import ConnectionLaplacian.L16_SpectrumUnion
 import ConnectionLaplacian.L17_TracesAndLipschitz
+import ConnectionLaplacian.L18_RussellZ2Bridge
+import ConnectionLaplacian.L19_RussellMovingFrame
+import ConnectionLaplacian.L20_RussellGaugeObstruction
+import ConnectionLaplacian.L21_RussellSpectralPencil
 
 import ConnectionLaplacian.CycleMultiset
 import ConnectionLaplacian.CycleGraphTransfer
+import ConnectionLaplacian.SchurKernel
