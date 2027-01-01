@@ -34,19 +34,19 @@ A section is fixed by its value at one vertex, so the section space has real dim
 | 2 | generic gauge on a cycle of length 5 to 8 | M |
 | 1 | K₄ with six different imaginary units | P-Lean (`finrank_octK4`) |
 | 0 | generic transport on a graph with enough cycles | M |
-| **7** | **never** | P-math |
+| **7** | **never** | P-Lean (`finrank_octSections_ne_seven`) |
 
-**Why 7 is impossible (P-math).** Suppose the space has dimension 7. Transport round a closed walk at a vertex \(v\) is a composite of left multiplications and their inverses. Left multiplication by \(q\) is \(|q|\) times an orthogonal map of determinant 1, since the unit sphere is connected and contains 1. The composite fixes nonzero vectors, so its scale factor is 1 and it lies in SO(8). An element of SO(8) fixing a 7-dimensional subspace is the identity. So every closed walk acts trivially and the dimension is 8, a contradiction. The same argument shows that on a graph with one independent cycle the dimension is even.
+**Why 7 is impossible (P-Lean; the formal proof, in [STABILIZER_BALANCE.md](STABILIZER_BALANCE.md), gets the determinant from square roots instead of connectedness).** Suppose the space has dimension 7. Transport round a closed walk at a vertex \(v\) is a composite of left multiplications and their inverses. Left multiplication by \(q\) is \(|q|\) times an orthogonal map of determinant 1, since the unit sphere is connected and contains 1. The composite fixes nonzero vectors, so its scale factor is 1 and it lies in SO(8). An element of SO(8) fixing a 7-dimensional subspace is the identity. So every closed walk acts trivially and the dimension is 8, a contradiction. The same argument shows that on a graph with one independent cycle the dimension is even (P-math).
 
 Over ℍ, K₄ allows only 0 or 4.
 
 **Generic gauges on one cycle (M).** Length 1 or 2 gives 8, length 3 or 4 gives 4, length 5 to 8 gives 2. On K₄ and K₅ a generic gauge gives 1: the gauge and its real multiples are the only sections.
 
-## 4. Basis units: always 0 or a power of two (P-math)
+## 4. Basis units: always 0 or a power of two (P-Lean)
 
-If every label is \(\pm1\) or \(\pm e_i\), the dimension is 0, 1, 2, 4 or 8, on any connected graph.
+If every label is \(\pm1\) or \(\pm e_i\), the dimension is 0, 1, 2, 4 or 8, on any connected graph (`finrank_octSections_basis`). The formal proof uses only that closed walks are scalar or traceless; see [STABILIZER_BALANCE.md](STABILIZER_BALANCE.md).
 
-**Proof.** The operators \(L_1,\dots,L_7\) square to \(-1\) and anticommute, and their product is \(\pm1\). So closed walks act by signed products of distinct \(L_i\). Two such products commute or anticommute, and each squares to \(\pm1\). If a nonzero vector is fixed, \(-1\) is not in the monodromy group, so the group is commutative and every element squares to 1. Hence it has \(2^k\) elements. Each product of between one and six distinct \(L_i\) anticommutes with some \(L_j\), so its trace is 0. The fixed space has dimension equal to the average trace, \(8/2^k\). This is the counting rule of a stabilizer code on three qubits. The random searches agree: only 0, 1, 2, 4 and 8 appeared.
+**Proof on paper.** The operators \(L_1,\dots,L_7\) square to \(-1\) and anticommute, and their product is \(\pm1\). So closed walks act by signed products of distinct \(L_i\). Two such products commute or anticommute, and each squares to \(\pm1\). If a nonzero vector is fixed, \(-1\) is not in the monodromy group, so the group is commutative and every element squares to 1. Hence it has \(2^k\) elements. Each product of between one and six distinct \(L_i\) anticommutes with some \(L_j\), so its trace is 0. The fixed space has dimension equal to the average trace, \(8/2^k\). This is the counting rule of a stabilizer code on three qubits. The random searches agree: only 0, 1, 2, 4 and 8 appeared.
 
 The dimensions 3, 5 and 6 therefore need labels that are not basis units.
 
@@ -60,6 +60,5 @@ No novelty. Alternativity of the octonions and the generation of SO(8) by their 
 
 ## Open (H)
 
-- A Lean proof that 7 is impossible.
 - A proof of the generic cycle values 4, 4, 2, 2, ...
 - A label-level rule for the dimension when the transports are not basis units.

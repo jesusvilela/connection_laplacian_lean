@@ -131,6 +131,10 @@ all or nothing. Over the octonions the criterion for *existence* is the same,
 but the number of sections is not: a triangle keeps 4 of 8 dimensions and a
 `K₄` exactly 1, both proved in Lean
 ([OCTONION_BALANCE.md](research/covariant_observability/OCTONION_BALANCE.md)).
+Dimension 7 never occurs, and labels that are basis units always give 0 or a
+power of two, by a count that holds for Weyl (Pauli) labels over any finite
+abelian group
+([STABILIZER_BALANCE.md](research/covariant_observability/STABILIZER_BALANCE.md)).
 Statements, hypotheses and what is
 *not* claimed: [SHEAF_HOLOGRAPHY.md](research/covariant_observability/SHEAF_HOLOGRAPHY.md).
 
